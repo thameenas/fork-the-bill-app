@@ -1,0 +1,17 @@
+{
+  "name": "fork-the-bill-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "./run.sh",
+    "test:working": "./run.sh --grep-invert @known-bug",
+    "test:bugs": "./run.sh --grep @known-bug",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^20.19.43",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^7.1.2"
+  }
+}

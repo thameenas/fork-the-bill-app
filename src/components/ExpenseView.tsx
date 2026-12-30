@@ -395,7 +395,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
           <p className="text-gray-600 text-sm sm:text-base font-bold">Paid by {expense.payerName}</p>
           <div className="text-sm text-gray-500 space-y-1">
             <p className="font-bold">Subtotal: ₹{expense.subtotal.toFixed(2)}</p>
-            <div className="flex items-center gap-2">
+            <div data-testid="tax-row" className="flex items-center gap-2">
               {isEditingTax ? (
                 <>
                   <span className="font-bold">Tax: ₹</span>
@@ -432,7 +432,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div data-testid="service-charge-row" className="flex items-center gap-2">
               {isEditingServiceCharge ? (
                 <>
                   <span className="font-bold">Service Charge: ₹</span>
@@ -469,7 +469,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div data-testid="discount-row" className="flex items-center gap-2">
               {isEditingDiscount ? (
                 <>
                   <span className="font-bold">Discount: ₹</span>
@@ -559,7 +559,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
               const isCurrentUser = personName === selectedPerson.trim();
               
               return (
-                <div key={personName} className="flex items-center justify-between">
+                <div key={personName} data-testid="status-person" className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{personName}</span>
                     {isCurrentUser && (
@@ -709,7 +709,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
       <div className="space-y-4">
         <h3 className="text-lg font-semibold text-gray-800">Items</h3>
         {sortedDisplayItems.map((item) => (
-          <div key={item.id} className="border border-gray-200 rounded-lg p-4">
+          <div key={item.id} data-testid="item" className="border border-gray-200 rounded-lg p-4">
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-2">
               <div className="flex-1">
                 {isEditMode ? (
@@ -821,7 +821,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
             .map((person) => {
               const isExpanded = expandedPersons.has(person.name);
               return (
-                <div key={person.name} className="p-4">
+                <div key={person.name} data-testid="summary-person" className="p-4">
                   {/* Person Header - Clickable */}
                   <div 
                     className="flex justify-between items-center cursor-pointer hover:bg-gray-50 -m-2 p-2 rounded"
@@ -881,7 +881,7 @@ const ExpenseView: React.FC<ExpenseViewProps> = ({ slug }) => {
           <div className="p-4 bg-slate-50 border-t-2 border-slate-300">
             <div className="flex justify-between items-center">
               <h4 className="font-bold text-lg text-slate-900">Total</h4>
-              <div className="text-xl font-bold text-slate-800">
+              <div data-testid="summary-total" className="text-xl font-bold text-slate-800">
                 ₹{expense.people.reduce((total, person) => total + person.totalOwed, 0).toFixed(2)}
               </div>
             </div>
